@@ -21,6 +21,10 @@ classifiers = [
 # the modules that use them import them from the Foundry environment.
 dependencies = []
 
+[project.urls]
+Source = "https://github.com/pietrocastoldi/pipeline-smith"
+Issues = "https://github.com/pietrocastoldi/pipeline-smith/issues"
+
 [project.optional-dependencies]
 pyspark = ["pyspark>=3.4"]
 
