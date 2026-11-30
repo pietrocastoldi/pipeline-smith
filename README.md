@@ -2,7 +2,10 @@
 
 A portable Python toolkit for data pipeline development on Palantir Foundry.
 
-In Foundry, open the **Libraries** panel and add `pipeline-smith` from the pip libraries, then `import pipeline_smith`.
+To install it in a Foundry code repository:
+
+1. Add `external-python-pypi` under **Settings → Libraries**.
+2. Add `pipeline-smith` as a pip dependency, then `import pipeline_smith`.
 
 ---
 
