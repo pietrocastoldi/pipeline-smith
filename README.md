@@ -42,6 +42,7 @@ for r in responses:
 ### Usage in a Foundry transform
 
 ```python
+from dataclasses import asdict
 from transforms.api import transform, Input, Output
 from palantir_models.transforms import OpenAiGptChatLanguageModelInput
 from palantir_models.models import OpenAiGptChatLanguageModel
@@ -60,8 +61,8 @@ def compute(ctx, data, model: OpenAiGptChatLanguageModel, output):
         system_prompt="Classify sentiment.",
         max_workers=8,
     )
-    df["sentiment"] = [r.answer for r in responses]
-    output.write_dataframe(ctx.spark_session.createDataFrame(df))
+    responses_df = ctx.spark_session.createDataFrame([asdict(response) for response in responses])
+    output.write_dataframe(responses_df)
 ```
 
 ### Adding a new model provider
