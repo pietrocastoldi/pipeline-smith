@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+# Change the name of the library if you want to publish it under a different name
+name = "pipeline-smith"
+dynamic = ["version"]
+description = "A portable Python toolkit for data pipeline development on Palantir Foundry"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Library" }]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+# Use the dependencies block to define Python packages
+# that will get installed every time this library is installed
+# Foundry-only packages (transforms, palantir_models, language-model-service-api) are not on PyPI:
+# the modules that use them import them from the Foundry environment.
+dependencies = []
+
+[project.optional-dependencies]
+pyspark = ["pyspark>=3.4"]
+
+# Keep package selection independent of the published library name.
+# Update this list if you rename or add packages under src/.
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipeline_smith"]
+
+[tool.hatch.envs.default]
+type = "foundry"
+
+[tool.hatch.envs.hatch-test]
+type = "foundry"
+features = ["pyspark"]
+
+[[tool.hatch.envs.hatch-test.matrix]]
+python = ["3.11", "3.12"]
+
+[tool.hatch.envs.hatch-static-analysis]
+type = "foundry"
+
+[tool.hatch.envs.hatch-check-types]
+type = "foundry"
+
+[tool.hatch.envs.hatch-check-code]
+type = "foundry"
+
+[tool.hatch.envs.hatch-check-fmt]
+type = "foundry"
+
+[tool.hatch.envs.hatch-build]
+type = "foundry"
+scripts.validate = [
+    "echo 'To follow better development practices, we recommend configuring your CI validation scripts.'",
+    "echo 'Check the README.md file for more instructions on how to configure your checks.'",
+    # "hatch check code",
+    # "hatch check fmt",
+    # "hatch check types",
+    # "hatch test",
+]
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
