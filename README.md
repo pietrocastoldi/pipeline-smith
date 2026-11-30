@@ -73,9 +73,3 @@ A schedule scoped as a connection build needs a build input upstream of every tr
 
 - `pipeline_smith.schedule.find_transform_instances(package)` returns every transform output in a package, to feed a `schedule_build_target` transform that takes them all as inputs.
 - `pipeline_smith.schedule.add_schedule_build_input(pipeline, alias)` gives every discovered transform a hand-made dataset as an extra `Input` its compute function never sees, so that one dataset sits upstream of the whole project. Usage and the schedule setup are in its docstring.
-
----
-
-## 3. Integration test setup
-
-> **TBD** — placeholder section.
