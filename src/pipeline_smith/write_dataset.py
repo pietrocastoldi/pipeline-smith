@@ -44,6 +44,8 @@ def write_spark_dataframe_repartitioned(output_to: TransformOutput, df: DataFram
     if rows_per_file < 1:
         raise ValueError(f"rows_per_file must be >= 1, got {rows_per_file}")
 
+    # The count and the write would otherwise each recompute the upstream plan
+    df = df.persist()
     total_rows = df.count()
     num_files = max(1, math.ceil(total_rows / rows_per_file))
 
