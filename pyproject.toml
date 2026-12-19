@@ -19,7 +19,13 @@ classifiers = [
 # that will get installed every time this library is installed
 # Foundry-only packages (transforms, palantir_models, language-model-service-api) are not on PyPI:
 # the modules that use them import them from the Foundry environment.
-dependencies = []
+dependencies = [
+    # pipeline_smith.schema
+    "pydantic>=2,<3",
+    "pyyaml>=6",
+    # time zone names for timestamp<zone> on hosts without a system zone database
+    "tzdata",
+]
 
 [project.urls]
 Source = "https://github.com/pietrocastoldi/pipeline-smith"
@@ -27,6 +33,7 @@ Issues = "https://github.com/pietrocastoldi/pipeline-smith/issues"
 
 [project.optional-dependencies]
 pyspark = ["pyspark>=3.4"]
+polars = ["polars>=1"]
 
 # Keep package selection independent of the published library name.
 # Update this list if you rename or add packages under src/.
@@ -38,7 +45,7 @@ type = "foundry"
 
 [tool.hatch.envs.hatch-test]
 type = "foundry"
-features = ["pyspark"]
+features = ["pyspark", "polars"]
 
 [[tool.hatch.envs.hatch-test.matrix]]
 python = ["3.11", "3.12"]

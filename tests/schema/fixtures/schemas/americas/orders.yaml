@@ -1,0 +1,6 @@
+description: "Americas order events"
+
+fields:
+  - name: order_id
+    type: string
+    nullable: false

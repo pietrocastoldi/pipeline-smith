@@ -1,0 +1,18 @@
+customer_id:
+  type: string
+  description: "Unique customer identifier from CRM"
+  nullable: false
+
+customer_email:
+  type: string
+  description: "Customer email address"
+
+created_at:
+  type: timestamp
+  description: "Record creation timestamp"
+  nullable: false
+
+updated_at:
+  type: timestamp
+  description: "Record last update timestamp"
+  nullable: false

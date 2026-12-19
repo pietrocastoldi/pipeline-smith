@@ -1,0 +1,8 @@
+description: "Customer master data"
+
+fields:
+  - ref: customer_id
+  - ref: customer_name
+  - ref: customer_email
+  - ref: created_at
+  - ref: updated_at

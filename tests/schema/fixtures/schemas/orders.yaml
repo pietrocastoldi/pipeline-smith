@@ -1,0 +1,20 @@
+description: "Order events from ERP system"
+
+fields:
+  - ref: customer_id
+
+  - ref: customer_email
+    nullable: false
+    description: "Billing email"
+
+  - name: order_id
+    type: string
+    description: "Unique order identifier"
+    nullable: false
+
+  - name: amount
+    type: double
+    description: "Order total in CHF"
+    nullable: false
+
+  - ref: created_at
