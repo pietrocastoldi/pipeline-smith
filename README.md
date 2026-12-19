@@ -207,9 +207,11 @@ definitions/
 | Property | Default | Meaning |
 |---|---|---|
 | `type` | required | See Types. |
-| `description` | `""` | Column description; `schema.column_descriptions()` returns them. |
+| `description` | `""` | Column description; `schema.column_descriptions()` returns every field, `""` where none is set, so stale descriptions are cleared on write. |
 | `nullable` | `true` | `false` reaches the Spark schema; Polars schemas have no nullability. |
 | `accepted_values` | none | Closed list of non-null string values. Nulls are governed by `nullable`, not listed here. Exposed as `field.accepted_values` (tuple, ending with `None` when the field is nullable, ready for `is_in`) and `field.enum` (a `StrEnum` named after the field: `principal_type` -> `PrincipalType`, `"live"` -> `LIVE`). |
+
+A field is also a `str` equal to its name (str equality and hash), so `pl.col(schema.order_id)`, `F.col(schema.order_id)` and `df.select(*schema.fields)` work without `.name`; `str(field)` is the bare name and `repr` shows all properties.
 
 A schema entry is either `ref: <shared field>` or an inline field with `name` and the properties above. A `ref` can override `name`, `type`, `description`, `nullable` and `accepted_values` for that schema.
 

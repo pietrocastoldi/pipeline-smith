@@ -53,8 +53,9 @@ class Schema:
 
     def column_descriptions(self) -> dict[str, str]:
         """Column name to description, the form ``write_dataframe(column_descriptions=...)``
-        takes. Fields without a description are left out."""
-        return {schema_field.name: schema_field.description for schema_field in self.fields if schema_field.description}
+        takes. Every field is included, an empty string where it has no description, so a
+        write clears a description Foundry still holds from an earlier write."""
+        return {schema_field.name: schema_field.description for schema_field in self.fields}
 
     def __getattr__(self, name: str) -> Field:
         # Guard against infinite recursion: __getattr__ is called whenever normal
