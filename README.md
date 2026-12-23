@@ -142,10 +142,15 @@ write_spark_dataframe_repartitioned(output_to=output, df=df, rows_per_file=500_0
 
 Define dataset schemas once, in YAML, and turn them into framework types (PySpark and Polars), checks and column descriptions.
 
-Fields live in a shared catalog under `fields/` (any number of files, each field name defined once); schemas under `schemas/` reference them by `ref` or define them inline. Sub-folders of `schemas/` become namespaces.
+The definitions have two independent parts:
+
+- `fields/` holds the shared fields, in as many files as you like, organised however suits the project.
+- `schemas/` describes the datasets: one file per dataset, listing its columns. A column points to a shared field with `ref`, or is defined inline when only that dataset has it.
+
+How to split `fields/` is up to you: a single `common.yaml` works, and so does one file per source system or business concept, independent of the datasets. The example below takes the second approach, with a customer file and an ERP file. Either way, a field can appear in many datasets while its type and description are written once.
 
 ```yaml
-# definitions/fields/common.yaml
+# definitions/fields/customer.yaml
 customer_id:
   type: string
   nullable: false
@@ -156,13 +161,25 @@ customer_tier:
 ```
 
 ```yaml
+# definitions/fields/erp.yaml
+erp_document_number:
+  type: string
+  description: "Document number in the ERP"
+
+erp_company_code:
+  type: string
+  description: "Company that owns the document in the ERP"
+```
+
+```yaml
 # definitions/schemas/orders.yaml
 description: "Order events"
 primary_key: [customer_id]   # optional, must name fields of the schema
 fields:
-  - ref: customer_id
+  - ref: customer_id           # from fields/customer.yaml
   - ref: customer_tier
-  - name: amount
+  - ref: erp_document_number   # from fields/erp.yaml
+  - name: amount               # inline, only this dataset has it
     type: double
   - name: ordered_at
     type: timestamp<Europe/Rome>   # `timestamp` alone has no time zone
@@ -196,11 +213,18 @@ Invalid definitions raise `pipeline_smith.schema.LoadError` at load time, naming
 
 ```
 definitions/
-├── fields/    shared fields, any number of files; a field name defined in two files is an error
-└── schemas/   one file per schema; sub-folders become namespaces (schemas/clean/admin/x.yaml -> store.clean.admin.x)
+├── fields/              shared fields, any number of files, split as you prefer
+│   ├── customer.yaml
+│   └── erp.yaml
+└── schemas/             one file per dataset
+    ├── orders.yaml          -> store.orders
+    └── clean/
+        └── invoices.yaml    -> store.clean.invoices
 ```
 
-`fields/` is optional: a schema can define every column inline.
+- File names and sub-folders under `fields/` are only for organisation. All files load into one flat catalog, so a `ref` is the field name alone (`ref: customer_id`, not `customer.customer_id`), and a field name defined in two files is an error.
+- Sub-folders of `schemas/` become namespaces on the store.
+- `fields/` is optional: a schema can define every column inline.
 
 #### Field properties
 
